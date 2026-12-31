@@ -201,7 +201,6 @@ public class MainActivity extends Activity {
             super.onBackPressed();
         }
     }
-}
 
     private void showNetworkDiagnostics() {
         new AlertDialog.Builder(MainActivity.this)
@@ -210,3 +209,4 @@ public class MainActivity extends Activity {
             .setPositiveButton("Tamam", null)
             .show();
     }
+}
