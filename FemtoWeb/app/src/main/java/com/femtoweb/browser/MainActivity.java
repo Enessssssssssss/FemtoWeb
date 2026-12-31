@@ -141,6 +141,15 @@ public class MainActivity extends Activity {
                 showUserAgentDialog();
             }
         });
+
+        // Long-press the existing UA control to open read-only diagnostics.
+        uaButton.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View view) {
+                showNetworkDiagnostics();
+                return true;
+            }
+        });
     }
 
     private void loadUrl(String address) {
@@ -193,3 +202,11 @@ public class MainActivity extends Activity {
         }
     }
 }
+
+    private void showNetworkDiagnostics() {
+        new AlertDialog.Builder(MainActivity.this)
+            .setTitle("Ağ tanılaması")
+            .setMessage(NetworkDiagnostics.createReport())
+            .setPositiveButton("Tamam", null)
+            .show();
+    }
