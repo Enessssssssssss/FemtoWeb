@@ -58,12 +58,7 @@ public final class NetworkDiagnostics {
             }
         }
 
-        if (Build.VERSION.SDK_INT >= 17) {
-            report.append("SNI: Android API level includes platform SNI support; ")
-                .append("actual WebView/server negotiation is not verified.\n");
-        } else {
-            report.append("SNI: Not assumed supported on this API level.\n");
-        }
+        report.append("SNI/WebView negotiation: not verified by this diagnostic.\n");
 
         report.append("WebView TLS negotiation: requires a real HTTPS test.\n");
         report.append("Certificate verification: unchanged; never bypassed.");
